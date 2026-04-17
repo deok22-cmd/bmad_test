@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find _bmad -name \"*.csv\" -exec grep -l \"prd\\\\|requirement\" {} \\\\;)",
+      "Bash(xargs grep *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\" \"http://www.deoklabs.xyz/tentme/\")",
+      "Bash(curl -s \"http://www.deoklabs.xyz/tentme/\")",
+      "Bash(curl *)",
+      "Bash(awk '{print $1, $3, $5}')"
+    ]
+  }
+}

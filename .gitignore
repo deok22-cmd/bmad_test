@@ -1,0 +1,9 @@
+# 환경 변수 (비밀번호, API 키)
+tentme/.env
+
+# 업로드 파일
+tentme/uploads/*
+!tentme/uploads/.gitkeep
+
+# 테스트 파일
+tentme/test_*.php

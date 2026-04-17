@@ -1,0 +1,43 @@
+RewriteEngine On
+RewriteBase /tentme/
+
+# --- 보안: 접근 차단 ---
+
+# .env 파일 접근 차단
+<Files ".env">
+    Require all denied
+</Files>
+
+# .env.example은 허용하지 않음 (보안)
+<Files ".env.example">
+    Require all denied
+</Files>
+
+# .md 파일 직접 접근 차단
+<FilesMatch "\.md$">
+    Require all denied
+</FilesMatch>
+
+# .htaccess 파일 직접 접근 차단
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# --- URL 리라이팅 ---
+
+# 실제 파일/디렉토리가 존재하면 리라이팅 하지 않음
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# /api/*.php는 직접 접근 허용 (리라이팅 대상에서 제외)
+RewriteRule ^api/ - [L]
+
+# assets 디렉토리는 직접 접근 허용
+RewriteRule ^assets/ - [L]
+
+# uploads 디렉토리는 직접 접근 허용
+RewriteRule ^uploads/ - [L]
+
+# 나머지 모든 요청을 index.php로 라우팅
+RewriteRule ^(.*)$ index.php [QSA,L]

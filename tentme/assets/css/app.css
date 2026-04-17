@@ -1,0 +1,443 @@
+/* ============================================================
+   텐트깔끄미 AI 마케팅 협업 시스템 — 커스텀 스타일
+   ============================================================ */
+
+/* --- PC 상단 네비게이션 --- */
+.top-nav {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.top-nav nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #1a1a2e;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9rem;
+    color: #4b5563;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+.nav-link.active {
+    background: #eef2ff;
+    color: #4338ca;
+    font-weight: 600;
+}
+
+.nav-link.disabled {
+    color: #bbb;
+    cursor: default;
+    pointer-events: none;
+    position: relative;
+}
+
+.nav-link.disabled:hover::after {
+    content: attr(title);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-notification {
+    position: relative;
+    cursor: pointer;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+}
+
+.nav-notification .badge {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+.nav-user {
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+.btn-logout {
+    background: none;
+    border: 1px solid #d1d5db;
+    color: #6b7280;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-logout:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+/* --- 메인 콘텐츠 --- */
+.main-content {
+    padding-top: 1.5rem;
+    padding-bottom: 5rem; /* 모바일 하단 탭 여유 */
+    min-height: calc(100vh - 56px);
+}
+
+/* --- 모바일 하단 탭 네비게이션 --- */
+.bottom-tabs {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    z-index: 100;
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 8px 4px 6px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 0.65rem;
+    min-height: 52px;
+    transition: color 0.15s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tab-item:hover,
+.tab-item:active {
+    color: #6b7280;
+}
+
+.tab-item.active {
+    color: #4338ca;
+}
+
+.tab-item.active .tab-icon svg {
+    stroke-width: 2.5;
+}
+
+.tab-item.disabled {
+    color: #d1d5db;
+    cursor: default;
+    pointer-events: none;
+}
+
+.tab-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+}
+
+.tab-label {
+    font-weight: 500;
+}
+
+/* --- 768px 브레이크포인트 --- */
+@media (max-width: 768px) {
+    /* 모바일: 하단 탭 표시, 상단 네비 링크 숨김 */
+    .bottom-tabs {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-right .nav-user {
+        display: none;
+    }
+
+    .top-nav nav {
+        padding: 0 1rem;
+    }
+
+    .main-content {
+        padding-bottom: 6rem;
+    }
+}
+
+@media (min-width: 769px) {
+    /* PC: 하단 탭 숨김, 상단 네비 표시 */
+    .bottom-tabs {
+        display: none !important;
+    }
+
+    .main-content {
+        padding-bottom: 2rem;
+    }
+}
+
+/* --- 유틸리티 --- */
+.text-muted {
+    color: #6b7280;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+
+/* --- 과업 보드 --- */
+.stats-badge {
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 99px;
+}
+
+.filter-btn {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    color: #4b5563;
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.15s;
+    min-height: 44px;
+}
+
+.filter-btn:hover {
+    background: #e5e7eb;
+}
+
+.filter-btn.active {
+    background: #4338ca;
+    color: #fff;
+    border-color: #4338ca;
+}
+
+.btn-add-task {
+    background: #4338ca;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    min-height: 44px;
+}
+
+.btn-add-task:hover {
+    background: #3730a3;
+}
+
+.btn-submit {
+    background: #4338ca;
+    color: #fff;
+    border: none;
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.btn-submit:hover { background: #3730a3; }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-cancel {
+    background: none;
+    border: 1px solid #d1d5db;
+    color: #6b7280;
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.task-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    border-left: 4px solid #d1d5db;
+    transition: border-color 0.15s;
+}
+
+.task-card.status-pending      { border-left-color: #9ca3af; }
+.task-card.status-in_progress  { border-left-color: #3b82f6; }
+.task-card.status-review_requested { border-left-color: #f59e0b; }
+.task-card.status-completed    { border-left-color: #10b981; }
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+
+.task-assignee {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.task-status-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+}
+
+.label-pending      { background: #f3f4f6; color: #6b7280; }
+.label-in_progress  { background: #dbeafe; color: #2563eb; }
+.label-review_requested { background: #fef3c7; color: #d97706; }
+.label-completed    { background: #d1fae5; color: #059669; }
+
+.task-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #111827;
+}
+
+.task-desc {
+    font-size: 0.83rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.task-actions {
+    margin-top: 0.65rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-status {
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.btn-status:hover {
+    background: #c7d2fe;
+}
+
+.btn-revert {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.btn-revert:hover {
+    background: #fcd34d;
+}
+
+/* --- 모달 --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 1rem;
+}
+
+.modal-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+/* Alpine.js x-cloak */
+[x-cloak] { display: none !important; }
